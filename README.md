@@ -20,6 +20,185 @@ see below, with the measurement.
 
 ---
 
+## Example output
+
+A video row from `sample_output.json`:
+
+```json
+{
+  "source": "tiktok.com",
+  "scraped_at": "2026-09-22T15:16:46Z",
+  "url": "https://www.tiktok.com/@nasa/video/7665075736742530317",
+  "sku": "7665075736742530317",
+  "title": "Something big just landed on TikTok.",
+  "video_id": "7665075736742530317",
+  "description": "Something big just landed on TikTok.",
+  "created_at": "2026-07-21T20:09:02+00:00",
+  "author_username": "nasa",
+  "author_id": "7664638705177150477",
+  "author_nickname": "NASA",
+  "author_sec_uid": "MS4wLjABAAAAU9BRVzC8oCaegVnia8IbqWhPb_-dbU7s00Y3wS1_Nx8g5RUaYvyXrpejgjdxTwd6",
+  "author_verified": true,
+  "play_count": 1400000,
+  "digg_count": 91500,
+  "comment_count": 2756,
+  "share_count": 3078,
+  "collect_count": 6767,
+  "repost_count": 0,
+  "stats_source": "statsV2",
+  "content_type": "video",
+  "image_count": null,
+  "image_urls": null,
+  "image_title": null,
+  "duration_seconds": 25,
+  "width": 720,
+  "height": 1280,
+  "ratio": "720p",
+  "definition": "720p",
+  "video_format": "mp4",
+  "video_size_bytes": 3356735,
+  "bitrate": 1066942,
+  "play_addr": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/okRjOkUA6WdCIZ4fGHgZ7vLlpMACrAe2IoIzOf/?a=1988&bti=ODszNWYuMDE6&&bt=1041&ft=-Csk_m.APD12N0BuNn-UxivFSY3W3wv25IcAp&mime_type=video_mp4&rc=NDtpNzczPDo4Nzc6NTw1aUBpM3hlO3c5cm13PDMzZzczNEAtLy5jYzMyNmIxNDMzLjY0YSNzYHFkMmQ0MGNhLS1kMS9zcw%3D%3D&expire=1790263032&l=20260922151647821804D75FFB09575D32&ply_type=2&policy=2&signature=7f3ac2cea4705984e6110fea9d9705d0&tk=tt_chain_token&btag=e000b8000",
+  "download_addr": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/osBro6wCGRle4f2OAZLAktjZ7CeGUMHgISAOIv/?a=1988&bti=ODszNWYuMDE6&&bt=978&ft=-Csk_m.APD12N0BuNn-UxivFSY3W3wv25IcAp&mime_type=video_mp4&rc=OmZlaDg2Z2ZpOjk7NmY1OEBpM3hlO3c5cm13PDMzZzczNEA0Mi02MmNeXjYxYzFeM2AyYSNzYHFkMmQ0MGNhLS1kMS9zcw%3D%3D&expire=1790263032&l=20260922151647821804D75FFB09575D32&ply_type=2&policy=2&signature=745f50f273932b76ec17a6894312f95a&tk=tt_chain_token&btag=e000b8000",
+  "cover_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast5-p-0068-tx/oAUhkWfCZC7g6ALj2HZgOeELFvIrALeFYOoGI4~tplv-tiktokx-origin.image?dr=10395&x-expires=1790262000&x-signature=IFV1RMR1NV2aH8HFstRzn%2BPU3Ac%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a",
+  "dynamic_cover_url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast5-p-0068-tx/ogCUKkOrAAd2Hj0YAgL4vokGZeO7Ze6IHICFfg~tplv-tiktokx-origin.image?dr=10395&x-expires=1790262000&x-signature=jPkwOGQO22Q9aB7hGuSa0U%2FgWrw%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=no1a",
+  "media_expires_at": "2026-09-24T15:17:12+00:00",
+  "music_id": "7665075815390645006",
+  "music_title": "original sound",
+  "music_author": "NASA",
+  "music_is_original": true,
+  "music_duration_seconds": 25,
+  "hashtags": null,
+  "mentions": null,
+  "subtitle_languages": null,
+  "subtitle_url": null,
+  "subtitle_format": null,
+  "subtitle_source": null,
+  "is_ad": false,
+  "is_aigc": false,
+  "location_created": "US",
+  "diversification_labels": [
+    "Science",
+    "Education",
+    "Culture & Education & Technology"
+  ],
+  "anchor_keywords": null,
+  "anchor_types": null,
+  "data_source": "embed+video_page",
+  "page": 1,
+  "position": 1
+}
+```
+
+Full sample: [sample_output.json](sample_output.json) · 11 rows (10 videos and 1 photo post from @nasa), 57 columns, collected 2026-09-22 (`--url nasa`, enriched from each video's page). Media URLs are signed and expire.
+
+## Requirements and access
+
+| | |
+|---|---|
+| Runtime | Python 3.9 or newer (the offline suite runs on 3.9 and 3.12 in CI). The default transport is plain HTTPS with no browser download; Playwright (primary), Selenium or pyppeteer is the browser fallback — one engine per virtualenv |
+| Coverage | tiktok.com video pages and account embed pages: caption, engagement counts, creation date, sound, hashtags and mentions, caption tracks, direct media URLs and photo posts. An account gives its 10–12 most recent videos, not the back catalogue; hashtag feeds and keyword search are refused. See [Coverage and limitations](#coverage-and-limitations) |
+| Required for the documented scenario | **Nothing.** No key, no proxy, no account, no `.env`, no browser download |
+| From a server (datacentre address) | Served: a bare Hetzner address got both routes with HTTP 200 to plain curl and a browser (2026-09-22), and completed the Quick start on 2026-12-02 |
+| Through a residential proxy | Worse than no proxy: on TikTok's profile route a plain HTTP client was served on 2 of 9 pool exits, the rest got the WAF "Please wait..." interstitial; a browser through the same exits was served 3 of 3, which is why `--transport auto` falls back to one |
+| Optional: 2Captcha Scraper API | with `TWOCAPTCHA_KEY`: volume from many addresses, a specific exit country, no browser of your own — not access |
+| Optional: 2Captcha Scraping Browser API | `--cdp-endpoint` (`TIKTOK_CDP_ENDPOINT`), for the browser fallback |
+| Captcha solving | Not needed on these routes: the WAF interstitial is a JavaScript challenge with no widget, and a browser clears it |
+| Measured | 2026-12-02 at commit `968f918`, a Hetzner datacentre address, no credentials; first on 2026-09-22. See [Verification](#verification) |
+
+## Quick start
+
+```bash
+git clone https://github.com/2scraper/tiktok-video-scraper
+cd tiktok-video-scraper
+python3 -m venv venv
+./venv/bin/pip install -r requirements.txt -r requirements-playwright.txt
+./venv/bin/python playwright_scraper.py --url nasa
+```
+
+**One clone, one virtualenv.** The four tiktok-* repos share top-level
+module names (`product_parser`, `output_writer`, `playwright_scraper`, …),
+so `pip install .` of two of them into one environment makes the second
+silently replace the first. The commands above never do that — keep it
+that way, and give each repo its own venv.
+
+An account's recent videos, each read from its own page:
+
+```bash
+./venv/bin/python playwright_scraper.py --url nasa,zachking --format both
+```
+
+Named videos, in parallel — every video has its own address:
+
+```bash
+./venv/bin/python playwright_scraper.py --mode video --concurrency 3 \
+    --url "7665075736742530317,7686600539525762318,7681723633164717325"
+```
+
+`--url` takes a handle, an `@handle`, a profile URL, a video URL, or a bare
+19-digit video id. Mixing accounts and videos in one run is **refused**:
+they produce rows with different coverage, and a mixed file would need its
+`data_source` read row by row to be interpretable.
+
+It writes two files to the current directory (`--out` names the output,
+`--format csv` or `both` adds CSV):
+
+* `tiktok_videos.json` — one row per video or photo post;
+* `tiktok_videos.meta.json` — `status`, `stop_reason`, which targets
+  failed, the window sizes and `why_not_exhaustive`.
+
+If the run does not end with exit 0:
+
+* **exit 3, blocked** — TikTok answered with a challenge, or with an empty
+  HTTP 200 body (`empty_success`) where videos should be. `--transport
+  auto` already fell back to a browser; through a residential proxy pool,
+  try without the proxy.
+* **exit 4, zero videos** — TikTok returned no video for any target asked,
+  for example a handle with no account.
+* **exit 5 or 6, not obtained or partial** — 5: the content was never
+  obtained; 6: partial, including a video whose own page could not be read
+  (`stop_reason: enrich_incomplete`, listed under `enrich_failures`). See
+  [Exit codes](#exit-codes).
+
+Setup, `.env` and exit codes for the whole family:
+[How to run the 2scraper scrapers](https://2captcha.com/h/how-to-run-2scraper-open-source-scrapers).
+
+## Coverage and limitations
+
+- **An account's window is its 10–12 most recent videos.** The paginated
+  feed is refused and the embed route does not paginate, so a run is
+  complete for the route and a sample of the account. See
+  [Read this before you trust a window](#read-this-before-you-trust-a-window).
+- **`play_count` is rounded by TikTok**; likes, comments, shares and saves
+  are exact.
+- **Every media URL expires**; `media_expires_at` says when.
+- **Caption tracks are machine-made** (`ASR` or `MT`).
+- **No follower counts**: those are exact only on the profile route, in
+  [tiktok-profile-scraper](https://github.com/2scraper/tiktok-profile-scraper).
+- **No hashtag feeds or keyword search**: TikTok server-renders no videos
+  there. See [Where this repo stops](#where-this-repo-stops).
+
+See [Things that look like bugs](#things-that-look-like-bugs).
+
+## Examples
+
+- [TikTok Video scraper on 2scraper.com](https://2scraper.com/scrapers/tiktok-video-scraper/) — what it collects, requirements and related scrapers on one page.
+- [How to run the 2scraper scrapers: setup, proxies, exit codes and access modes](https://2captcha.com/h/how-to-run-2scraper-open-source-scrapers) — installation, `.env`, `.meta.json` for the whole family.
+<!-- guide link when published -->
+
+`--no-enrich` (embed rows only, about 6× faster) is described under
+[Two sources](#two-sources-and-why-data_source-is-a-column).
+
+## Verification
+
+| Date, commit | Check | Conditions | Result |
+|---|---|---|---|
+| 2026-12-02, `968f918` | Quick start install | a fresh virtualenv, Python 3.13, `requirements.txt` + `requirements-playwright.txt` (Playwright 1.65.3), no browser download | installs; every flag in the Quick start commands is in `--help` |
+| 2026-12-02, `968f918` | Quick start, as written above | the default transport, no key, proxy, account or `.env`, one Hetzner datacentre address | **11 rows** (@nasa's window of 11), each enriched from its video page, `status: complete`, exit 0; the same 57 columns in the same order as `sample_output.json` |
+| 2026-12-02, `968f918` | Offline suite | `smoke_test.py`, `.github/ci_checks.py` and `pytest`, core requirements only | passed |
+| 2026-09-22 | Access and sources, live | a bare Hetzner datacentre address; a residential pool | both routes HTTP 200 to curl and a browser; seven accounts' windows of 10–12; `--no-enrich` 0.98 s against 5.92 s enriched for 11 videos |
+| 2026-10-14 to 2026-11-30 | [Canary](https://github.com/2scraper/tiktok-video-scraper/actions/workflows/canary.yml), weekly | the free job: a bare GitHub runner, no secrets, `--url nasa` and a handle with no account. The paid job: the Scraper API with the `TWOCAPTCHA_KEY` secret | the free job green on every run, the last with 11 videos, all enriched, 1 photo post, `complete`. The paid job red since 2026-10-26: the Scraper API answers HTTP 401 to the stored key — a credential, not the site |
+
 ## You do not need a key, a proxy, or an account
 
 Both routes this repo reads are server-rendered and served to anyone.
@@ -65,42 +244,6 @@ The run recognises the interstitial as its own state (`waf_challenge`),
 counts it as blocked, and starts a browser — which is the measured
 remedy. If you are running without a proxy from a clean address, you will
 probably never see it.
-
----
-
-## Quick start
-
-```bash
-git clone https://github.com/2scraper/tiktok-video-scraper
-cd tiktok-video-scraper
-python3 -m venv venv
-./venv/bin/pip install -r requirements.txt -r requirements-playwright.txt
-./venv/bin/python playwright_scraper.py --url nasa
-```
-
-**One clone, one virtualenv.** The four tiktok-* repos share top-level
-module names (`product_parser`, `output_writer`, `playwright_scraper`, …),
-so `pip install .` of two of them into one environment makes the second
-silently replace the first. The commands above never do that — keep it
-that way, and give each repo its own venv.
-
-An account's recent videos, each read from its own page:
-
-```bash
-./venv/bin/python playwright_scraper.py --url nasa,zachking --format both
-```
-
-Named videos, in parallel — every video has its own address:
-
-```bash
-./venv/bin/python playwright_scraper.py --mode video --concurrency 3 \
-    --url "7665075736742530317,7686600539525762318,7681723633164717325"
-```
-
-`--url` takes a handle, an `@handle`, a profile URL, a video URL, or a bare
-19-digit video id. Mixing accounts and videos in one run is **refused**:
-they produce rows with different coverage, and a mixed file would need its
-`data_source` read row by row to be interpretable.
 
 ---
 
@@ -307,9 +450,70 @@ skipped check is not a passing one.
 
 ---
 
-## Guides
+## FAQ
 
-- [How to run the 2scraper scrapers: setup, proxies, exit codes and access modes](https://2captcha.com/h/how-to-run-2scraper-open-source-scrapers) — installation, `.env`, `.meta.json` for the whole family.
+### Does TikTok have a public API?
+
+This repository does not use one. It reads two server-rendered pages TikTok
+serves to anyone — an account's embed page (`/embed/@handle`) for its recent
+videos, and each video's own page for the full row — with a plain HTTPS
+request, and falls back to a browser only when TikTok challenges.
+
+### Is there a TikTok Video scraper API?
+
+No hosted API: this is a command-line tool you run yourself, and one command
+writes the rows to JSON or CSV with a `.meta.json` file beside them that
+records whether the run completed. To run it on a schedule, put the
+[Quick start](#quick-start) command in cron or a CI job.
+
+### Do I need a key or a proxy?
+
+No. On 2026-09-22 a bare datacentre address with no credentials got both
+routes with HTTP 200, and on 2026-12-02 the Quick start completed from a
+Hetzner server with no key, proxy or `.env`. A residential proxy made
+TikTok's profile route worse: a plain HTTP client was served on only 2 of 9
+pool exits.
+
+### Is it legal to scrape tiktok.com?
+
+This is not legal advice. Scraping public pages is permitted in many
+jurisdictions, but TikTok's terms of service, copyright in the videos and
+captions, and data-protection law differ between countries. The tool reads
+only pages TikTok serves to anyone and does not log in. Keep the request
+rate low and do not collect personal data without a lawful basis.
+
+### Why does TikTok block headless browsers or datacenter IPs?
+
+On these routes it did not: a datacentre address was served to curl and a
+browser alike. The refusals measured were elsewhere — the WAF "Please
+wait..." interstitial for a plain HTTP client on residential pool exits (a
+browser cleared it), an empty HTTP 200 body from the paginated feed, and no
+server-rendered videos on hashtag and search pages. TikTok gates per route,
+not per site; see [Where this repo stops](#where-this-repo-stops).
+
+### How do I run the TikTok Video scraper on a server?
+
+Exactly as in the [Quick start](#quick-start): the default transport needs
+no browser, display, key, proxy or `.env`, and the weekly canary runs it
+that way on a bare GitHub runner. Give the repo its own virtualenv. Branch
+on the exit code and on `status` in the `.meta.json`.
+
+### What fields does the scraper return?
+
+57 columns per video, in the same order in JSON and CSV: the video's id,
+URL, caption and `created_at`; the author's username, id and verification;
+`play_count` (rounded), `digg_count`, `comment_count`, `share_count`,
+`collect_count`; `content_type` with a photo post's images; duration,
+dimensions and media URLs with `media_expires_at`; the sound; `hashtags` and
+`mentions`; the caption track; and `data_source`. See
+[Example output](#example-output).
+
+### How often does it break when tiktok.com changes?
+
+A weekly canary reads @nasa's videos and a handle with no account from a
+bare GitHub runner with no secrets; it was green on every run from
+2026-10-14 to 2026-11-30. Its separate Scraper API job is red since
+2026-10-26 because the stored key is refused, not because of the site.
 
 ## Related scrapers
 
